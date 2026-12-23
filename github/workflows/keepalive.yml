@@ -1,0 +1,14 @@
+name: keepalive
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+jobs:
+  ssh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y sshpass
+      - run: sshpass -e ssh -tt -o StrictHostKeyChecking=accept-new natural-piglet-68097@us-east-1.box.upstash.com <<< $'uptime\nexit'
+        env:
+          SSHPASS: "box_7ce34b5d5ce0417defeb130e89911d4a742880c3cd5b43089f7efa2cc68953b5"
